@@ -19,7 +19,7 @@ func Recovery(logger *slog.Logger) func(http.Handler) http.Handler {
 						slog.String("path", request.URL.Path),
 					)
 
-					http.Error(writer, "error interno del servidor", http.StatusInternalServerError)
+					http.Error(writer, "internal server error", http.StatusInternalServerError)
 				}
 			}()
 

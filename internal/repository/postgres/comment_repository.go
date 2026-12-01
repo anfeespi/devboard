@@ -31,10 +31,10 @@ func (r *CommentRepository) Create(ctx context.Context, comment *domain.Comment)
 	var taskID, authorID pgtype.UUID
 
 	if err := taskID.Scan(comment.TaskID); err != nil {
-		return fmt.Errorf("task_id inválido: %w", domain.ErrInvalidInput)
+		return fmt.Errorf("invalid task_id: %w", domain.ErrInvalidInput)
 	}
 	if err := authorID.Scan(comment.AuthorID); err != nil {
-		return fmt.Errorf("author_id inválido: %w", domain.ErrInvalidInput)
+		return fmt.Errorf("invalid author_id: %w", domain.ErrInvalidInput)
 	}
 
 	result, err := r.queries.CreateComment(ctx, generated.CreateCommentParams{
@@ -57,7 +57,7 @@ func (r *CommentRepository) Create(ctx context.Context, comment *domain.Comment)
 func (r *CommentRepository) GetByID(ctx context.Context, id string) (*domain.Comment, error) {
 	var pgID pgtype.UUID
 	if err := pgID.Scan(id); err != nil {
-		return nil, fmt.Errorf("id inválido %s: %w", id, domain.ErrNotFound)
+		return nil, fmt.Errorf("invalid id %s: %w", id, domain.ErrNotFound)
 	}
 
 	result, err := r.queries.GetCommentByID(ctx, pgID)
@@ -76,7 +76,7 @@ func (r *CommentRepository) GetByID(ctx context.Context, id string) (*domain.Com
 func (r *CommentRepository) ListByTask(ctx context.Context, taskID string) ([]*domain.Comment, error) {
 	var pgTaskID pgtype.UUID
 	if err := pgTaskID.Scan(taskID); err != nil {
-		return nil, fmt.Errorf("task_id inválido: %w", domain.ErrInvalidInput)
+		return nil, fmt.Errorf("invalid task_id: %w", domain.ErrInvalidInput)
 	}
 
 	results, err := r.queries.ListCommentsByTask(ctx, pgTaskID)
@@ -96,7 +96,7 @@ func (r *CommentRepository) ListByTask(ctx context.Context, taskID string) ([]*d
 func (r *CommentRepository) Delete(ctx context.Context, id string) error {
 	var pgID pgtype.UUID
 	if err := pgID.Scan(id); err != nil {
-		return fmt.Errorf("id inválido: %w", domain.ErrInvalidInput)
+		return fmt.Errorf("invalid id: %w", domain.ErrInvalidInput)
 	}
 
 	return r.queries.DeleteComment(ctx, pgID)

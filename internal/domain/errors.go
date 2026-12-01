@@ -3,16 +3,16 @@ package domain
 import "errors"
 
 var (
-	//ErrNotFound reutilizable
-	ErrNotFound = errors.New("recurso no encontrado")
-	//ErrAlreadyExists reutilizable
-	ErrAlreadyExists = errors.New("el recurso ya existe")
-	//ErrUnauthorized reutilizable
-	ErrUnauthorized = errors.New("no autorizado")
-	//ErrForbidden reutilizable
-	ErrForbidden = errors.New("acceso prohibido")
-	//ErrInvalidInput reutilizable
-	ErrInvalidInput = errors.New("datos de entrada invalidos")
-	//ErrInternal reutilizable
-	ErrInternal = errors.New("error interno")
+	//ErrNotFound reusable
+	ErrNotFound = errors.New("resource not found")
+	//ErrAlreadyExists reusable
+	ErrAlreadyExists = errors.New("resource already exists")
+	//ErrUnauthorized reusable
+	ErrUnauthorized = errors.New("unauthorized")
+	//ErrForbidden reusable
+	ErrForbidden = errors.New("access forbidden")
+	//ErrInvalidInput reusable
+	ErrInvalidInput = errors.New("invalid input data")
+	//ErrInternal reusable
+	ErrInternal = errors.New("internal error")
 )

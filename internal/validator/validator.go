@@ -53,14 +53,14 @@ func (v *Validator) Validate(s interface{}) []ValidationError {
 func translateTag(e validator.FieldError) string {
 	switch e.Tag() {
 	case "required":
-		return "este campo es obligatorio"
+		return "this field is required"
 	case "email":
-		return "debe ser un correo valido"
+		return "must be a valid email"
 	case "min":
-		return fmt.Sprintf("debe tener minimo %s caracteres", e.Param())
+		return fmt.Sprintf("must be at least %s characters", e.Param())
 	case "max":
-		return fmt.Sprintf("debe tener maximo %s caracteres", e.Param())
+		return fmt.Sprintf("must be at most %s characters", e.Param())
 	default:
-		return "valor invalido"
+		return "invalid value"
 	}
 }

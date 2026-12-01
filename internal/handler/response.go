@@ -36,35 +36,35 @@ func RespondError(writer http.ResponseWriter, request *http.Request, logger *slo
 	switch {
 	case errors.Is(err, domain.ErrNotFound):
 		problem.Type = problemBaseURL + "/not-found"
-		problem.Title = "Recurso no encontrado"
+		problem.Title = "Resource not found"
 		problem.Status = http.StatusNotFound
 		problem.Detail = err.Error()
 	case errors.Is(err, domain.ErrAlreadyExists):
 		problem.Type = problemBaseURL + "/conflict"
-		problem.Title = "El recurso ya existe"
+		problem.Title = "Resource already exists"
 		problem.Status = http.StatusConflict
 		problem.Detail = err.Error()
 	case errors.Is(err, domain.ErrUnauthorized):
 		problem.Type = problemBaseURL + "/unauthorized"
-		problem.Title = "No autorizado"
+		problem.Title = "Unauthorized"
 		problem.Status = http.StatusUnauthorized
 		problem.Detail = err.Error()
 	case errors.Is(err, domain.ErrForbidden):
 		problem.Type = problemBaseURL + "/forbidden"
-		problem.Title = "Recurso no accesible"
+		problem.Title = "Forbidden"
 		problem.Status = http.StatusForbidden
 		problem.Detail = err.Error()
 	case errors.Is(err, domain.ErrInvalidInput):
 		problem.Type = problemBaseURL + "/bad-request"
-		problem.Title = "Solicitud no valida"
+		problem.Title = "Bad request"
 		problem.Status = http.StatusBadRequest
 		problem.Detail = err.Error()
 	default:
 		problem.Type = problemBaseURL + "/internal"
-		problem.Title = "Error interno del servidor"
+		problem.Title = "Internal server error"
 		problem.Status = http.StatusInternalServerError
-		problem.Detail = "error inesperado"
-		logger.ErrorContext(request.Context(), "error no clasificado",
+		problem.Detail = "unexpected error"
+		logger.ErrorContext(request.Context(), "unclassified error",
 			slog.Any("error", err),
 			slog.String("path", problem.Instance))
 	}
@@ -81,7 +81,7 @@ func RespondError(writer http.ResponseWriter, request *http.Request, logger *slo
 // RespondValidationError respond validation errors
 func RespondValidationError(writer http.ResponseWriter, errs []validator.ValidationError) error {
 	return respondJSON(writer, http.StatusBadRequest, errorResponse{
-		Error:   "datos de entrada invalidos",
+		Error:   "invalid input data",
 		Details: errs,
 	})
 }

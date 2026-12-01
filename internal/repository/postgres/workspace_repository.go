@@ -30,7 +30,7 @@ func NewWorkspaceRepository(pool *pgxpool.Pool) *WorkspaceRepository {
 func (r *WorkspaceRepository) CreateWorkspace(ctx context.Context, ws *domain.Workspace) error {
 	var createdBy pgtype.UUID
 	if err := createdBy.Scan(ws.CreatedBy); err != nil {
-		return fmt.Errorf("created_by inválido: %w", domain.ErrInvalidInput)
+		return fmt.Errorf("invalid created_by: %w", domain.ErrInvalidInput)
 	}
 
 	result, err := r.queries.CreateWorkspace(ctx, generated.CreateWorkspaceParams{
@@ -54,7 +54,7 @@ func (r *WorkspaceRepository) CreateWorkspace(ctx context.Context, ws *domain.Wo
 func (r *WorkspaceRepository) GetWorkspaceByID(ctx context.Context, id string) (*domain.Workspace, error) {
 	var pgID pgtype.UUID
 	if err := pgID.Scan(id); err != nil {
-		return nil, fmt.Errorf("id inválido %s: %w", id, domain.ErrNotFound)
+		return nil, fmt.Errorf("invalid id %s: %w", id, domain.ErrNotFound)
 	}
 
 	result, err := r.queries.GetWorkspaceByID(ctx, pgID)
@@ -85,7 +85,7 @@ func (r *WorkspaceRepository) GetWorkspaceBySlug(ctx context.Context, slug strin
 func (r *WorkspaceRepository) ListWorkspacesByUser(ctx context.Context, userID string) ([]*domain.Workspace, error) {
 	var pgUserID pgtype.UUID
 	if err := pgUserID.Scan(userID); err != nil {
-		return nil, fmt.Errorf("user_id inválido: %w", domain.ErrInvalidInput)
+		return nil, fmt.Errorf("invalid user_id: %w", domain.ErrInvalidInput)
 	}
 
 	results, err := r.queries.ListWorkspacesByUser(ctx, pgUserID)
@@ -106,10 +106,10 @@ func (r *WorkspaceRepository) AddMember(ctx context.Context, member *domain.Work
 	var wsID, userID pgtype.UUID
 
 	if err := wsID.Scan(member.WorkspaceID); err != nil {
-		return fmt.Errorf("workspace_id inválido: %w", domain.ErrInvalidInput)
+		return fmt.Errorf("invalid workspace_id: %w", domain.ErrInvalidInput)
 	}
 	if err := userID.Scan(member.UserID); err != nil {
-		return fmt.Errorf("user_id inválido: %w", domain.ErrInvalidInput)
+		return fmt.Errorf("invalid user_id: %w", domain.ErrInvalidInput)
 	}
 
 	result, err := r.queries.AddWorkspaceMember(ctx, generated.AddWorkspaceMemberParams{
@@ -132,10 +132,10 @@ func (r *WorkspaceRepository) GetMember(ctx context.Context, workspaceID, userID
 	var pgWsID, pgUserID pgtype.UUID
 
 	if err := pgWsID.Scan(workspaceID); err != nil {
-		return nil, fmt.Errorf("workspace_id inválido: %w", domain.ErrNotFound)
+		return nil, fmt.Errorf("invalid workspace_id: %w", domain.ErrNotFound)
 	}
 	if err := pgUserID.Scan(userID); err != nil {
-		return nil, fmt.Errorf("user_id inválido: %w", domain.ErrNotFound)
+		return nil, fmt.Errorf("invalid user_id: %w", domain.ErrNotFound)
 	}
 
 	result, err := r.queries.GetWorkspaceMember(ctx, generated.GetWorkspaceMemberParams{
@@ -156,7 +156,7 @@ func (r *WorkspaceRepository) GetMember(ctx context.Context, workspaceID, userID
 func (r *WorkspaceRepository) ListMembers(ctx context.Context, workspaceID string) ([]*domain.WorkspaceMember, error) {
 	var pgWsID pgtype.UUID
 	if err := pgWsID.Scan(workspaceID); err != nil {
-		return nil, fmt.Errorf("workspace_id inválido: %w", domain.ErrInvalidInput)
+		return nil, fmt.Errorf("invalid workspace_id: %w", domain.ErrInvalidInput)
 	}
 
 	results, err := r.queries.ListWorkspaceMembers(ctx, pgWsID)
@@ -177,10 +177,10 @@ func (r *WorkspaceRepository) RemoveMember(ctx context.Context, workspaceID, use
 	var pgWsID, pgUserID pgtype.UUID
 
 	if err := pgWsID.Scan(workspaceID); err != nil {
-		return fmt.Errorf("workspace_id inválido: %w", domain.ErrInvalidInput)
+		return fmt.Errorf("invalid workspace_id: %w", domain.ErrInvalidInput)
 	}
 	if err := pgUserID.Scan(userID); err != nil {
-		return fmt.Errorf("user_id inválido: %w", domain.ErrInvalidInput)
+		return fmt.Errorf("invalid user_id: %w", domain.ErrInvalidInput)
 	}
 
 	return r.queries.RemoveWorkspaceMember(ctx, generated.RemoveWorkspaceMemberParams{

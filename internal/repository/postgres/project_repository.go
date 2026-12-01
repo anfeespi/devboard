@@ -31,10 +31,10 @@ func (r *ProjectRepository) Create(ctx context.Context, project *domain.Project)
 	var wsID, createdBy pgtype.UUID
 
 	if err := wsID.Scan(project.WorkspaceID); err != nil {
-		return fmt.Errorf("workspace_id inválido: %w", domain.ErrInvalidInput)
+		return fmt.Errorf("invalid workspace_id: %w", domain.ErrInvalidInput)
 	}
 	if err := createdBy.Scan(project.CreatedBy); err != nil {
-		return fmt.Errorf("created_by inválido: %w", domain.ErrInvalidInput)
+		return fmt.Errorf("invalid created_by: %w", domain.ErrInvalidInput)
 	}
 
 	result, err := r.queries.CreateProject(ctx, generated.CreateProjectParams{
@@ -59,7 +59,7 @@ func (r *ProjectRepository) Create(ctx context.Context, project *domain.Project)
 func (r *ProjectRepository) GetByID(ctx context.Context, id string) (*domain.Project, error) {
 	var pgID pgtype.UUID
 	if err := pgID.Scan(id); err != nil {
-		return nil, fmt.Errorf("id inválido %s: %w", id, domain.ErrNotFound)
+		return nil, fmt.Errorf("invalid id %s: %w", id, domain.ErrNotFound)
 	}
 
 	result, err := r.queries.GetProjectByID(ctx, pgID)
@@ -78,7 +78,7 @@ func (r *ProjectRepository) GetByID(ctx context.Context, id string) (*domain.Pro
 func (r *ProjectRepository) ListByWorkspace(ctx context.Context, workspaceID string) ([]*domain.Project, error) {
 	var pgWsID pgtype.UUID
 	if err := pgWsID.Scan(workspaceID); err != nil {
-		return nil, fmt.Errorf("workspace_id inválido: %w", domain.ErrInvalidInput)
+		return nil, fmt.Errorf("invalid workspace_id: %w", domain.ErrInvalidInput)
 	}
 
 	results, err := r.queries.ListProjectsByWorkspace(ctx, pgWsID)
