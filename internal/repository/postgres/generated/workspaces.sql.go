@@ -184,36 +184,21 @@ func (q *Queries) ListWorkspaceMembers(ctx context.Context, workspaceID pgtype.U
 }
 
 const listWorkspacesByUser = `-- name: ListWorkspacesByUser :many
-SELECT w.id, name, slug, description, created_by, created_at, updated_at, wm.id, workspace_id, user_id, role, joined_at FROM workspaces w
+SELECT w.id, w.name, w.slug, w.description, w.created_by, w.created_at, w.updated_at FROM workspaces w
 INNER JOIN workspace_members wm ON wm.workspace_id = w.id
 WHERE wm.user_id = $1
 ORDER BY w.created_at DESC
 `
 
-type ListWorkspacesByUserRow struct {
-	ID          pgtype.UUID        `json:"id"`
-	Name        string             `json:"name"`
-	Slug        string             `json:"slug"`
-	Description string             `json:"description"`
-	CreatedBy   pgtype.UUID        `json:"created_by"`
-	CreatedAt   pgtype.Timestamptz `json:"created_at"`
-	UpdatedAt   pgtype.Timestamptz `json:"updated_at"`
-	ID_2        pgtype.UUID        `json:"id_2"`
-	WorkspaceID pgtype.UUID        `json:"workspace_id"`
-	UserID      pgtype.UUID        `json:"user_id"`
-	Role        string             `json:"role"`
-	JoinedAt    pgtype.Timestamptz `json:"joined_at"`
-}
-
-func (q *Queries) ListWorkspacesByUser(ctx context.Context, userID pgtype.UUID) ([]ListWorkspacesByUserRow, error) {
+func (q *Queries) ListWorkspacesByUser(ctx context.Context, userID pgtype.UUID) ([]Workspace, error) {
 	rows, err := q.db.Query(ctx, listWorkspacesByUser, userID)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	items := []ListWorkspacesByUserRow{}
+	items := []Workspace{}
 	for rows.Next() {
-		var i ListWorkspacesByUserRow
+		var i Workspace
 		if err := rows.Scan(
 			&i.ID,
 			&i.Name,
@@ -222,11 +207,6 @@ func (q *Queries) ListWorkspacesByUser(ctx context.Context, userID pgtype.UUID) 
 			&i.CreatedBy,
 			&i.CreatedAt,
 			&i.UpdatedAt,
-			&i.ID_2,
-			&i.WorkspaceID,
-			&i.UserID,
-			&i.Role,
-			&i.JoinedAt,
 		); err != nil {
 			return nil, err
 		}

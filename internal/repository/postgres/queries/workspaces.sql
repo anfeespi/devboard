@@ -23,7 +23,7 @@ WHERE slug = $1
 LIMIT 1;
 
 -- name: ListWorkspacesByUser :many
-SELECT * FROM workspaces w
+SELECT w.* FROM workspaces w
 INNER JOIN workspace_members wm ON wm.workspace_id = w.id
 WHERE wm.user_id = $1
 ORDER BY w.created_at DESC;
