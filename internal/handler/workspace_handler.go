@@ -144,8 +144,8 @@ func (h *WorkspaceHandler) List(w http.ResponseWriter, r *http.Request) {
 	}
 
 	response := make([]workspaceResponse, len(workspaces))
-	for i, w := range workspaces {
-		response[i] = toWorkspaceResponse(w)
+	for i, ws := range workspaces {
+		response[i] = toWorkspaceResponse(ws)
 	}
 
 	if err := RespondJSON(w, http.StatusOK, PaginatedResponse[workspaceResponse]{

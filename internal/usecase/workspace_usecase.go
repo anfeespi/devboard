@@ -110,7 +110,7 @@ func (uc *WorkspaceUseCase) RemoveMember(ctx context.Context, workspaceID, reque
 	}
 
 	if requesterID == targetUserID {
-		return fmt.Errorf("cannot delete yourself of the workspace: %w", domain.ErrForbidden)
+		return fmt.Errorf("cannot remove yourself from the workspace: %w", domain.ErrForbidden)
 	}
 
 	return uc.repo.RemoveMember(ctx, workspaceID, targetUserID)

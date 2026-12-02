@@ -26,7 +26,7 @@ const PORT = ":8080"
 
 // @title Devboard API
 // @version 0.1
-// @description API REST para gestion de proyectos
+// @description REST API for project management
 // @contact.name Soporte Devboard Andres
 // @host localhost:8080
 // @BasePath /api/v1
@@ -52,7 +52,7 @@ func main() {
 		MaxConnIdleTime: 30 * time.Minute,
 	})
 	if err != nil {
-		log.Error("cannot connect to the bd", slog.Any("error", err))
+		log.Error("cannot connect to the db", slog.Any("error", err))
 		os.Exit(1)
 	}
 
@@ -65,7 +65,7 @@ func main() {
 		Timeout: 5 * time.Second,
 	})
 	if err != nil {
-		log.Error("cannot connect to redus", slog.Any("error", err))
+		log.Error("cannot connect to redis", slog.Any("error", err))
 		os.Exit(1)
 	}
 
@@ -187,7 +187,7 @@ func main() {
 
 	// 8. Start the app
 	if err := srv.Start(); err != nil {
-		log.Error("error fatal", "error", err)
+		log.Error("fatal error", "error", err)
 		os.Exit(1)
 	}
 

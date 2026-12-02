@@ -43,7 +43,7 @@ func (r *CommentRepository) Create(ctx context.Context, comment *domain.Comment)
 		Content:  comment.Content,
 	})
 	if err != nil {
-		return fmt.Errorf("inserting comment in bd: %w", err)
+		return fmt.Errorf("inserting comment in db: %w", err)
 	}
 
 	comment.ID = result.ID.String()

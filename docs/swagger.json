@@ -1,7 +1,7 @@
 {
     "swagger": "2.0",
     "info": {
-        "description": "API REST para gestion de proyectos",
+        "description": "REST API for project management",
         "title": "Devboard API",
         "contact": {
             "name": "Soporte Devboard Andres"

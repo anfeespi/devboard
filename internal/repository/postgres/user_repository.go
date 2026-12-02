@@ -35,7 +35,7 @@ func (r *UserRepository) Create(ctx context.Context, user *domain.User) error {
 	})
 
 	if err != nil {
-		return fmt.Errorf("inserting user in bd: %w", err)
+		return fmt.Errorf("inserting user in db: %w", err)
 	}
 
 	user.ID = result.ID.String()

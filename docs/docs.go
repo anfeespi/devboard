@@ -1462,7 +1462,7 @@ var SwaggerInfo = &swag.Spec{
 	BasePath:         "/api/v1",
 	Schemes:          []string{},
 	Title:            "Devboard API",
-	Description:      "API REST para gestion de proyectos",
+	Description:      "REST API for project management",
 	InfoInstanceName: "swagger",
 	SwaggerTemplate:  docTemplate,
 	LeftDelim:        "{{",

@@ -66,7 +66,7 @@ func (uc *CommentUseCase) DeleteComment(ctx context.Context, commentID, requeste
 	}
 
 	if comment.AuthorID != requesterID {
-		return fmt.Errorf("only the author can delete its own comment: %w", domain.ErrForbidden)
+		return fmt.Errorf("only the author can delete their own comment: %w", domain.ErrForbidden)
 	}
 
 	return uc.commentRepo.Delete(ctx, commentID)

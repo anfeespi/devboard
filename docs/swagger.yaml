@@ -328,7 +328,7 @@ host: localhost:8080
 info:
   contact:
     name: Soporte Devboard Andres
-  description: API REST para gestion de proyectos
+  description: REST API for project management
   title: Devboard API
   version: "0.1"
 paths:

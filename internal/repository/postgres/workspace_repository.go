@@ -40,7 +40,7 @@ func (r *WorkspaceRepository) CreateWorkspace(ctx context.Context, ws *domain.Wo
 		CreatedBy:   createdBy,
 	})
 	if err != nil {
-		return fmt.Errorf("inserting workspace on database: %w", err)
+		return fmt.Errorf("inserting workspace in database: %w", err)
 	}
 
 	ws.ID = result.ID.String()
@@ -90,7 +90,7 @@ func (r *WorkspaceRepository) ListWorkspacesByUser(ctx context.Context, userID s
 
 	results, err := r.queries.ListWorkspacesByUser(ctx, pgUserID)
 	if err != nil {
-		return nil, fmt.Errorf("listing workspace of the user: %w", err)
+		return nil, fmt.Errorf("listing user workspaces: %w", err)
 	}
 
 	workspaces := make([]*domain.Workspace, len(results))
